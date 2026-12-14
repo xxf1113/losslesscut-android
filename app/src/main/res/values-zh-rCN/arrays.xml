@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="rotation_options">
+        <item>保持原始方向</item>
+        <item>强制 0°</item>
+        <item>强制 90°</item>
+        <item>强制 180°</item>
+        <item>强制 270°</item>
+    </string-array>
+</resources>

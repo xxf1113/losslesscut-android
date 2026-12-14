@@ -551,16 +551,16 @@ class EditorFragment : BaseEditingFragment(R.layout.fragment_editor) {
         val items = audioTracks.mapIndexed { index, track ->
             val codec = track.mimeType.substringAfter('/').uppercase()
             val channels = when (track.channelCount) {
-                1 -> "Mono"
-                2 -> "Stereo"
+                1 -> getString(R.string.track_audio_mono)
+                2 -> getString(R.string.track_audio_stereo)
                 6 -> "5.1"
-                else -> if (track.channelCount > 0) "${track.channelCount}ch" else ""
+                else -> if (track.channelCount > 0) getString(R.string.track_audio_channels, track.channelCount) else ""
             }
             val sampleRateKhz = if (track.sampleRate > 0) "${track.sampleRate / 1000} kHz" else ""
             val details = listOf(codec, channels, sampleRateKhz, track.title, track.language)
                 .filter { !it.isNullOrBlank() }
                 .joinToString(" • ")
-            "Track ${index + 1}: $details"
+            getString(R.string.track_audio_item, index + 1, details)
         }
 
         MaterialAlertDialogBuilder(requireContext())

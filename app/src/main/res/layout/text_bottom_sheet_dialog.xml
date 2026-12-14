@@ -11,7 +11,7 @@
         android:id="@+id/tvTitleCrop"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Edit Text"
+        android:text="@string/text_sheet_title"
         android:layout_gravity="center"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -40,7 +40,7 @@
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
                 android:backgroundTint="@android:color/transparent"
-                android:hint="Enter text here"/>
+                android:hint="@string/text_sheet_hint"/>
         </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>
@@ -67,7 +67,7 @@
                 android:id="@+id/fontSize"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Font size"
+                android:hint="@string/text_sheet_font_size"
                 android:backgroundTint="@android:color/transparent"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
@@ -83,7 +83,7 @@
             android:layout_marginStart="8dp"
             android:padding="12dp"
             android:importantForAccessibility="yes"
-            android:contentDescription="Text position selection"
+            android:contentDescription="@string/cd_text_position"
             android:spinnerMode="dropdown"/>
 
     </LinearLayout>

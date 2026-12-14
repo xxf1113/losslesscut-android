@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -172,7 +174,7 @@ fun SettingsScreen(
 
                 SettingSliderWithPresets(
                     title = stringResource(R.string.undo_limit),
-                    description = "Maximum undo/redo history steps preserved during editing.",
+                    description = stringResource(R.string.setting_undo_limit_desc),
                     currentValue = uiState.undoLimit,
                     displayValue = "${uiState.undoLimit}",
                     valueRange = 1f..100f,
@@ -222,9 +224,9 @@ fun SettingsScreen(
                 SettingsDivider()
 
                 val displayStepText = when (uiState.visualFrameStep) {
-                    0 -> "Auto (Smart)"
-                    1 -> "1 frame"
-                    else -> "${uiState.visualFrameStep} frames"
+                    0 -> stringResource(R.string.frame_step_auto_smart)
+                    1 -> stringResource(R.string.frame_step_one_frame)
+                    else -> stringResource(R.string.frame_step_n_frames, uiState.visualFrameStep)
                 }
                 SettingSliderWithPresets(
                     title = stringResource(R.string.setting_visual_sample_interval),
@@ -232,7 +234,10 @@ fun SettingsScreen(
                     currentValue = uiState.visualFrameStep,
                     displayValue = displayStepText,
                     valueRange = 0f..30f,
-                    presets = listOf(0 to "Auto", 1 to "1f", 5 to "5f", 10 to "10f", 15 to "15f", 30 to "30f"),
+                    presets = listOf(
+                        0 to stringResource(R.string.frame_step_auto),
+                        1 to "1f", 5 to "5f", 10 to "10f", 15 to "15f", 30 to "30f"
+                    ),
                     onValueChanged = onVisualFrameStepChanged
                 )
 
@@ -538,7 +543,11 @@ fun ExportFolderSetting(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (customOutputUri != null) formatDisplayPath(customOutputUri) else stringResource(R.string.default_export_path),
+                text = if (customOutputUri != null) {
+                    formatDisplayPath(customOutputUri, stringResource(R.string.storage_root_label))
+                } else {
+                    stringResource(R.string.default_export_path)
+                },
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -612,7 +621,7 @@ fun SnapshotFormatSetting(
             Column(modifier = Modifier.padding(top = 12.dp)) {
                 SettingSliderWithPresets(
                     title = stringResource(R.string.jpg_quality),
-                    description = "Compression quality for saved JPEG snapshots.",
+                    description = stringResource(R.string.setting_jpg_quality_desc),
                     currentValue = jpgQuality,
                     displayValue = "$jpgQuality%",
                     valueRange = 1f..100f,
@@ -741,16 +750,14 @@ fun AccentColorSetting(
     currentAccentColor: String,
     onAccentColorChanged: (String) -> Unit
 ) {
-    val colorOptions = remember {
-        listOf(
-            AccentColorOption("cyan", "Cyan", CyanAccent),
-            AccentColorOption("purple", "Purple", PurpleAccent),
-            AccentColorOption("green", "Green", GreenAccent),
-            AccentColorOption("yellow", "Yellow", YellowAccent),
-            AccentColorOption("red", "Red", RedAccent),
-            AccentColorOption("orange", "Orange", OrangeAccent)
-        )
-    }
+    val colorOptions = listOf(
+        AccentColorOption("cyan", stringResource(R.string.accent_cyan), CyanAccent),
+        AccentColorOption("purple", stringResource(R.string.accent_purple), PurpleAccent),
+        AccentColorOption("green", stringResource(R.string.accent_green), GreenAccent),
+        AccentColorOption("yellow", stringResource(R.string.accent_yellow), YellowAccent),
+        AccentColorOption("red", stringResource(R.string.accent_red), RedAccent),
+        AccentColorOption("orange", stringResource(R.string.accent_orange), OrangeAccent)
+    )
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
@@ -779,6 +786,7 @@ fun AccentColorSetting(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun LanguageSetting(
     currentLanguage: String,
     onLanguageChanged: (String) -> Unit
@@ -796,14 +804,16 @@ fun LanguageSetting(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             listOf(
                 "system" to stringResource(R.string.language_system),
                 "en" to stringResource(R.string.language_en),
-                "de" to stringResource(R.string.language_de)
+                "de" to stringResource(R.string.language_de),
+                "zh-CN" to stringResource(R.string.language_zh)
             ).forEach { (code, label) ->
                 val isSelected = currentLanguage == code
                 FilterChip(
@@ -888,11 +898,11 @@ fun AboutSystemContent(
     }
 }
 
-private fun formatDisplayPath(uriString: String): String {
+private fun formatDisplayPath(uriString: String, storageRootLabel: String): String {
     val uri = runCatching { Uri.parse(uriString) }.getOrNull() ?: return uriString
     val path = uri.path ?: uriString
     return when {
-        path.contains("primary:") -> "Storage > " + Uri.decode(path.substringAfter("primary:"))
+        path.contains("primary:") -> "$storageRootLabel > " + Uri.decode(path.substringAfter("primary:"))
         path.contains("tree/") -> Uri.decode(path.substringAfter("tree/"))
         else -> Uri.decode(path)
     }

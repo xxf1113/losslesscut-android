@@ -270,12 +270,12 @@ class VisualDetectionOverlayController(
         val fps = state?.videoFps ?: 30f
         val sec = if (fps > 0f) frameStep / fps else frameStep * 0.0333f
         val baseText = if (frameStep == 1) {
-            String.format(Locale.getDefault(), "1 frame (%.2fs)", sec)
+            String.format(Locale.getDefault(), context.getString(R.string.visual_frame_step_one), sec)
         } else {
-            String.format(Locale.getDefault(), "%d frames (%.2fs)", frameStep, sec)
+            String.format(Locale.getDefault(), context.getString(R.string.visual_frame_step_many), frameStep, sec)
         }
         tvIntervalValue.text = if (frameStep == smartStep) {
-            "$baseText • Auto"
+            "$baseText • ${context.getString(R.string.frame_step_auto)}"
         } else {
             baseText
         }

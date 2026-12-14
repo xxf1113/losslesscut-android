@@ -1,5 +1,7 @@
 # LosslessCut (MP4)
 
+**[简体中文](README.zh-CN.md)** | English
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![API](https://img.shields.io/badge/API-29%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=29)
 

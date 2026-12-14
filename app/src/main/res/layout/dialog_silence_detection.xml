@@ -28,7 +28,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Noise"
+                    android:text="@string/silence_noise"
                     android:textSize="11sp"
                     android:textColor="#CCCCCC"/>
                 <ImageButton
@@ -41,7 +41,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_noise_threshold"
                     android:tag="@string/tooltip_noise_threshold"
-                    android:contentDescription="Noise Threshold"/>
+                    android:contentDescription="@string/cd_noise_threshold"/>
             </LinearLayout>
             <ImageButton
                 android:id="@+id/btnThresholdMinus"
@@ -50,7 +50,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease threshold"/>
+                android:contentDescription="@string/cd_decrease_threshold"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderThreshold"
                 android:layout_width="0dp"
@@ -73,7 +73,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase threshold"/>
+                android:contentDescription="@string/cd_increase_threshold"/>
             <TextView
                 android:id="@+id/tvThresholdValue"
                 android:layout_width="45dp"
@@ -99,7 +99,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Segment"
+                    android:text="@string/silence_segment"
                     android:textSize="11sp"
                     android:textColor="#CCCCCC"/>
                 <ImageButton
@@ -112,7 +112,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_min_segment_audio"
                     android:tag="@string/tooltip_min_segment_audio"
-                    android:contentDescription="Min Segment Duration"/>
+                    android:contentDescription="@string/cd_min_segment_duration"/>
             </LinearLayout>
             <ImageButton
                 android:id="@+id/btnMinSegmentMinus"
@@ -121,7 +121,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease segment duration"/>
+                android:contentDescription="@string/cd_decrease_segment_duration"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderSilenceMinSegment"
                 android:layout_width="0dp"
@@ -144,7 +144,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase segment duration"/>
+                android:contentDescription="@string/cd_increase_segment_duration"/>
             <TextView
                 android:id="@+id/tvSilenceMinSegmentValue"
                 android:layout_width="45dp"
@@ -170,7 +170,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Silence"
+                    android:text="@string/silence_silence"
                     android:textSize="11sp"
                     android:textColor="#CCCCCC"/>
                 <ImageButton
@@ -183,7 +183,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_min_silence_duration"
                     android:tag="@string/tooltip_min_silence_duration"
-                    android:contentDescription="Min Silence Duration"/>
+                    android:contentDescription="@string/cd_min_silence_duration"/>
             </LinearLayout>
             <ImageButton
                 android:id="@+id/btnDurationMinus"
@@ -192,7 +192,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease silence duration"/>
+                android:contentDescription="@string/cd_decrease_silence_duration"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderDuration"
                 android:layout_width="0dp"
@@ -215,7 +215,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase silence duration"/>
+                android:contentDescription="@string/cd_increase_silence_duration"/>
             <TextView
                 android:id="@+id/tvDurationValue"
                 android:layout_width="45dp"
@@ -241,7 +241,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Prefix"
+                    android:text="@string/silence_prefix"
                     android:textSize="11sp"
                     android:textColor="#CCCCCC"/>
                 <ImageButton
@@ -254,7 +254,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_padding_prefix"
                     android:tag="@string/tooltip_padding_prefix"
-                    android:contentDescription="Prefix Padding"/>
+                    android:contentDescription="@string/cd_prefix_padding"/>
             </LinearLayout>
             <ImageButton
                 android:id="@+id/btnPaddingPrefixMinus"
@@ -263,7 +263,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease prefix padding"/>
+                android:contentDescription="@string/cd_decrease_prefix_padding"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderPaddingPrefix"
                 android:layout_width="0dp"
@@ -286,7 +286,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase prefix padding"/>
+                android:contentDescription="@string/cd_increase_prefix_padding"/>
             <TextView
                 android:id="@+id/tvPaddingPrefixValue"
                 android:layout_width="45dp"
@@ -327,7 +327,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Postfix"
+                    android:text="@string/silence_postfix"
                     android:textSize="11sp"
                     android:textColor="#CCCCCC"/>
                 <ImageButton
@@ -340,7 +340,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_padding_postfix"
                     android:tag="@string/tooltip_padding_postfix"
-                    android:contentDescription="Postfix Padding"/>
+                    android:contentDescription="@string/cd_postfix_padding"/>
             </LinearLayout>
             <ImageButton
                 android:id="@+id/btnPaddingPostfixMinus"
@@ -349,7 +349,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease postfix padding"/>
+                android:contentDescription="@string/cd_decrease_postfix_padding"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderPaddingPostfix"
                 android:layout_width="0dp"
@@ -372,7 +372,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase postfix padding"/>
+                android:contentDescription="@string/cd_increase_postfix_padding"/>
             <TextView
                 android:id="@+id/tvPaddingPostfixValue"
                 android:layout_width="45dp"
@@ -394,7 +394,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="MODE"
+                android:text="@string/silence_mode"
                 android:textSize="10sp"
                 android:textColor="?attr/colorAccent"
                 android:textStyle="bold"/>
@@ -442,7 +442,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="No silence detected"
+                android:text="@string/silence_none_detected"
                 android:textColor="@android:color/white"
                 android:textSize="11sp"
                 android:textStyle="bold"/>
@@ -481,7 +481,7 @@
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Cancel"
+                android:text="@string/cancel"
                 android:textColor="@android:color/white"
                 android:textSize="12sp"
                 android:minHeight="32dp"/>
@@ -490,7 +490,7 @@
                 android:id="@+id/btnApply"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Apply"
+                android:text="@string/apply"
                 android:textSize="12sp"
                 android:minHeight="32dp"
                 android:tooltipText="@string/tooltip_apply_smart_cut"/>

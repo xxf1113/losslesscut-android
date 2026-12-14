@@ -81,6 +81,8 @@ fun MainDashboardScreen(
             Color(0xFF050608)
         )
     )
+    val aboutDescription = stringResource(R.string.about_title)
+    val settingsDescription = stringResource(R.string.settings)
 
     Scaffold(
         modifier = modifier
@@ -122,7 +124,7 @@ fun MainDashboardScreen(
                     IconButton(
                         onClick = onOpenAbout,
                         modifier = Modifier.semantics {
-                            contentDescription = "About LosslessCut"
+                            contentDescription = aboutDescription
                         }
                     ) {
                         Icon(
@@ -134,7 +136,7 @@ fun MainDashboardScreen(
                     IconButton(
                         onClick = onOpenSettings,
                         modifier = Modifier.semantics {
-                            contentDescription = "Settings"
+                            contentDescription = settingsDescription
                         }
                     ) {
                         Icon(

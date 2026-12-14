@@ -31,7 +31,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Scene"
+                    android:text="@string/visual_scene"
                     android:textSize="10sp"
                     android:textColor="#FFFFFF"
                     android:duplicateParentState="true"/>
@@ -45,7 +45,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_strategy_scene"
                     android:tag="@string/tooltip_strategy_scene"
-                    android:contentDescription="Scene Info"/>
+                    android:contentDescription="@string/cd_scene_info"/>
             </LinearLayout>
 
             <View android:layout_width="4dp" android:layout_height="match_parent"/>
@@ -64,7 +64,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Black"
+                    android:text="@string/visual_black"
                     android:textSize="10sp"
                     android:textColor="#FFFFFF"
                     android:duplicateParentState="true"/>
@@ -78,7 +78,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_strategy_black"
                     android:tag="@string/tooltip_strategy_black"
-                    android:contentDescription="Black Info"/>
+                    android:contentDescription="@string/cd_black_info"/>
             </LinearLayout>
 
             <View android:layout_width="4dp" android:layout_height="match_parent"/>
@@ -97,7 +97,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Freeze"
+                    android:text="@string/visual_freeze"
                     android:textSize="10sp"
                     android:textColor="#FFFFFF"
                     android:duplicateParentState="true"/>
@@ -111,7 +111,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_strategy_freeze"
                     android:tag="@string/tooltip_strategy_freeze"
-                    android:contentDescription="Freeze Info"/>
+                    android:contentDescription="@string/cd_freeze_info"/>
             </LinearLayout>
 
             <View android:layout_width="4dp" android:layout_height="match_parent"/>
@@ -130,7 +130,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Blur"
+                    android:text="@string/visual_blur"
                     android:textSize="10sp"
                     android:textColor="#FFFFFF"
                     android:duplicateParentState="true"/>
@@ -144,7 +144,7 @@
                     app:tint="#88FFFFFF"
                     android:tooltipText="@string/tooltip_strategy_blur"
                     android:tag="@string/tooltip_strategy_blur"
-                    android:contentDescription="Blur Info"/>
+                    android:contentDescription="@string/cd_blur_info"/>
             </LinearLayout>
         </LinearLayout>
 
@@ -158,7 +158,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Frame Step"
+                android:text="@string/visual_frame_step"
                 android:textSize="11sp"
                 android:textColor="#CCCCCC"/>
             <ImageButton
@@ -171,7 +171,7 @@
                 app:tint="#88FFFFFF"
                 android:tooltipText="@string/tooltip_sample_interval"
                 android:tag="@string/tooltip_sample_interval"
-                android:contentDescription="Frame Step"/>
+                android:contentDescription="@string/cd_frame_step"/>
             <ImageButton
                 android:id="@+id/btnIntervalMinus"
                 android:layout_width="20dp"
@@ -179,7 +179,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease frame step"/>
+                android:contentDescription="@string/cd_decrease_frame_step"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderInterval"
                 android:layout_width="0dp"
@@ -202,7 +202,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase frame step"/>
+                android:contentDescription="@string/cd_increase_frame_step"/>
             <TextView
                 android:id="@+id/tvIntervalValue"
                 android:layout_width="wrap_content"
@@ -245,7 +245,7 @@
                 android:id="@+id/tvProgressText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Analyzing..."
+                android:text="@string/visual_analyzing"
                 android:textSize="10sp"
                 android:textColor="#CCCCCC"
                 android:layout_marginTop="2dp"/>
@@ -270,7 +270,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="FILTER"
+                android:text="@string/visual_filter"
                 android:textSize="10sp"
                 android:textColor="?attr/colorAccent"
                 android:textStyle="bold"/>
@@ -317,7 +317,7 @@
                 android:id="@+id/tvSensitivityLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sens."
+                android:text="@string/visual_sens_short"
                 android:textSize="11sp"
                 android:textColor="#CCCCCC"/>
             <ImageButton
@@ -330,7 +330,7 @@
                 app:tint="#88FFFFFF"
                 android:tooltipText="@string/tooltip_sensitivity"
                 android:tag="@string/tooltip_sensitivity"
-                android:contentDescription="Sensitivity"/>
+                android:contentDescription="@string/cd_sensitivity"/>
             <ImageButton
                 android:id="@+id/btnSensitivityMinus"
                 android:layout_width="20dp"
@@ -338,7 +338,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease sensitivity"/>
+                android:contentDescription="@string/cd_decrease_sensitivity"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderSensitivity"
                 android:layout_width="0dp"
@@ -361,7 +361,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase sensitivity"/>
+                android:contentDescription="@string/cd_increase_sensitivity"/>
             <TextView
                 android:id="@+id/tvSensitivityValue"
                 android:layout_width="45dp"
@@ -382,7 +382,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Seg."
+                android:text="@string/visual_seg_short"
                 android:textSize="11sp"
                 android:textColor="#CCCCCC"/>
             <ImageButton
@@ -395,7 +395,7 @@
                 app:tint="#88FFFFFF"
                 android:tooltipText="@string/tooltip_min_segment"
                 android:tag="@string/tooltip_min_segment"
-                android:contentDescription="Min Segment"/>
+                android:contentDescription="@string/cd_min_segment"/>
             <ImageButton
                 android:id="@+id/btnMinSegmentVisualMinus"
                 android:layout_width="20dp"
@@ -403,7 +403,7 @@
                 android:src="@drawable/ic_remove_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Decrease segment duration"/>
+                android:contentDescription="@string/cd_decrease_segment_duration"/>
             <com.google.android.material.slider.Slider
                 android:id="@+id/sliderVisualMinSegment"
                 android:layout_width="0dp"
@@ -426,7 +426,7 @@
                 android:src="@drawable/ic_add_24"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#88FFFFFF"
-                android:contentDescription="Increase segment duration"/>
+                android:contentDescription="@string/cd_increase_segment_duration"/>
             <TextView
                 android:id="@+id/tvVisualMinSegmentValue"
                 android:layout_width="45dp"
@@ -449,7 +449,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Ready to detect"
+                android:text="@string/visual_ready"
                 android:textColor="@android:color/white"
                 android:textSize="11sp"
                 android:textStyle="bold"/>
